@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson Gomez Aza | Ingeniero de Sistemas & FullStack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables del Sistema - Paleta de Colores Dinámica */
+        :root[data-theme="dark"] {
+            --bg-base: #0b0f19;
+            --bg-section-alt: #131b2e;
+            --bg-card: rgba(19, 26, 42, 0.75);
+            --accent-primary: #3b82f6; 
+            --accent-premium: #e2b13c; 
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --shadow-card: rgba(0, 0, 0, 0.4);
+        }
+
+        :root[data-theme="light"] {
+            --bg-base: #f8fafc;
+            --bg-section-alt: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --accent-primary: #1d4ed8; 
+            --accent-premium: #b45309; 
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-light: rgba(15, 23, 42, 0.08);
+            --shadow-card: rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Barra de Progreso de Lectura Animada */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-premium));
+            width: 0%; z-index: 101;
+        }
+
+        /* Navbar Premium */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 100; padding: 12px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .brand { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+        .brand span { color: var(--accent-primary); }
+
+        .nav-container { display: flex; align-items: center; gap: 20px; }
+        nav a {
+            color: var(--text-secondary); text-decoration: none;
+            margin-left: 20px; font-size: 0.85rem; font-weight: 600;
+            text-transform: uppercase; transition: color 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--accent-primary); }
+
+        /* Botón de Modo Claro / Oscuro */
+        .theme-toggle {
+            background: none; border: 1px solid var(--border-light);
+            color: var(--text-primary); padding: 8px 12px; border-radius: 6px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .wrapper { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Animación de entrada por scroll */
+        section {
+            padding: 55px 0; opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        section.reveal { opacity: 1; transform: translateY(0); }
+
+        .section-striped {
+            background-color: var(--bg-section-alt);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 55px 20px; border-radius: 12px; margin: 25px 0;
+        }
+
+        /* Encabezados de Sección */
+        .section-header { margin-bottom: 25px; display: flex; align-items: center; gap: 14px; }
+        .section-header .icon-container {
+            width: 38px; height: 38px; background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-primary); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent-primary); font-size: 1.1rem;
+        }
+        .section-header h2 { font-size: 1.35rem; font-weight: 700; }
+        .section-header .line { flex-grow: 1; height: 1px; background: var(--border-light); }
+
+        /* Tarjetas con perspectiva 3D interactiva */
+        .executive-card {
+            background: var(--bg-card); border: 1px solid var(--border-light);
+            border-radius: 10px; padding: 24px;
+            box-shadow: 0 10px 30px -10px var(--shadow-card);
+            backdrop-filter: blur(8px);
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .executive-card:hover { border-color: var(--accent-primary); }
+
+        /* Hero */
+        #hero { text-align: center; padding: 120px 0 45px 0; }
+        .hero-title { font-size: 3rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .hero-title span { color: var(--accent-primary); }
+        .hero-subtitle { font-size: 1.2rem; color: var(--accent-premium); margin-bottom: 20px; height: 24px; font-weight: 600; }
+        
+        .hero-meta {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+            font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 25px;
+        }
+        .hero-meta a { color: var(--text-secondary); text-decoration: none; }
+        .hero-meta i { color: var(--accent-primary); margin-right: 6px; }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--accent-primary), #1d4ed8);
+            border: none; color: #fff; padding: 11px 26px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase; border-radius: 6px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5); }
+
+        .profile-desc { font-size: 0.98rem; line-height: 1.7; text-align: justify; }
+
+        /* Trayectoria Línea de Tiempo */
+        .exp-container { display: flex; flex-direction: column; gap: 28px; }
+        .exp-item { border-left: 2px solid var(--border-light); padding-left: 22px; position: relative; }
+        .exp-item::before {
+            content: ''; position: absolute; left: -6px; top: 6px;
+            width: 10px; height: 10px; border-radius: 50%; background: var(--bg-base);
+            border: 2px solid var(--accent-primary); transition: background-color 0.3s;
+        }
+        .exp-item:hover::before { background-color: var(--accent-premium); }
+
+        .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; }
+        .exp-role { font-size: 1.1rem; font-weight: 700; }
+        .exp-company { font-size: 0.95rem; color: var(--accent-primary); font-weight: 600; margin-top: 2px; }
+        .exp-date { font-size: 0.8rem; color: var(--text-secondary); background: rgba(0,0,0,0.05); padding: 2px 8px; border-radius: 4px; }
+
+        .exp-body li {
+            font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 5px;
+            list-style: none; position: relative; padding-left: 14px;
+        }
+        .exp-body li::before { content: "•"; position: absolute; left: 0; color: var(--accent-primary); }
+
+        /* Filtro de Habilidades Interactivo */
+        .skills-filter {
+            display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent; border: 1px solid var(--border-light);
+            color: var(--text-secondary); padding: 6px 14px; font-size: 0.8rem;
+            font-weight: 600; border-radius: 20px; cursor: pointer; transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-primary); color: #fff; border-color: var(--accent-primary);
+        }
+
+        .skills-display { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .skill-box { background: rgba(0,0,0,0.02); padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); transition: opacity 0.3s, transform 0.3s; }
+        .skill-box.fade { opacity: 0.3; transform: scale(0.98); }
+        .skill-box h3 { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        
+        .pill-container { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pill {
+            background: var(--bg-base); border: 1px solid var(--border-light);
+            padding: 5px 11px; font-size: 0.78rem; border-radius: 6px; color: var(--text-primary);
+        }
+
+        .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+        .row-item { padding: 12px 0; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .row-item:last-child { border: none; }
+        .row-title { font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .row-subtitle { font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px; }
+        .row-meta { font-size: 0.85rem; color: var(--accent-premium); font-weight: 600; text-align: right; white-space: nowrap; }
+
+        /* Estilos específicos para Idiomas e Intereses */
+        .lang-badge {
+            background: rgba(5b, 130, 246, 0.1); border: 1px solid var(--accent-primary);
+            padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; color: var(--accent-primary); font-weight: 600;
+        }
+        .hobby-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 0;
+        }
+        .hobby-item i { color: var(--accent-premium); font-size: 1.1rem; width: 20px; }
+
+        footer {
+            text-align: center; padding: 35px 0; font-size: 0.85rem;
+            color: var(--text-secondary); border-top: 1px solid var(--border-light); margin-top: 40px;
+        }
+
+        @media(max-width: 768px) {
+            header { padding: 12px 20px; }
+            nav { display: none; }
+            .hero-title { font-size: 2.2rem; }
+            .dual-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <header>
+        <div class="brand">Anderson Gomez<span>.</span></div>
+        <div class="nav-container">
+            <nav>
+                <a href="#hero" class="active">Inicio</a>
+                <a href="#perfil">Perfil</a>
+                <a href="#experiencia">Trayectoria</a>
+                <a href="#skills">Competencias</a>
+                <a href="#educacion">Formación</a>
+            </nav>
+            <button class="theme-toggle" id="theme-btn" title="Cambiar Tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="wrapper">
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1 class="hero-title">Anderson Rene Gomez <span>Aza</span></h1>
+            <div class="hero-subtitle" id="role-typist"></div>
+            <div class="hero-meta">
+                <div><i class="fa-solid fa-location-dot"></i>Bogotá D.C., Colombia</div>
+                <div><i class="fa-solid fa-phone"></i>+57 313 562 5834</div>
+                <div><i class="fa-solid fa-envelope"></i><a href="mailto:Andersonrenegomezaza@gmail.com">Andersonrenegomezaza@gmail.com</a></div>
+            </div>
+            <button class="btn-premium" onclick="window.open('https://www.linkedin.com/in/anderson-aza', '_blank')">
+                <i class="fa-brands fa-linkedin" style="margin-right: 6px;"></i>Conectar en LinkedIn
+            </button>
+        </section>
+
+        <!-- Perfil Profesional -->
+        <section id="perfil">
+            <div class="section-header">
+                <div class="icon-container"><i class="fa-solid fa-user-tie"></i></div>
+                <h2>Perfil Profesional</h2>
+                <div class="line"></div>
+            </div>
+            <div class="executive-card profile-desc" data-tilt>
+                Ingeniero de Sistemas y Tecnólogo en Desarrollo de Software con sólida experiencia en desarrollo FullStack, administración de infraestructura tecnológica y optimización de procesos corporativos. Especialista en la creación de soluciones de software modulares y escalables utilizando Java (Spring Boot), TypeScript, JavaScript y arquitecturas basadas en microservicios y APIs REST. Experiencia avanzada en el diseño de microservicios, despliegue en infraestructuras Cloud (AWS) y estrategias de observabilidad de sistemas. Gestión avanzada en la integración de bases de datos relacionales y no relacionales (Oracle, PostgreSQL, MySQL). Profesional certificado como Microsoft Power BI Data Analyst Associate, con competencias clave para transformar datos complejos en tableros interactivos e insights estratégicos para el negocio. Dominio del idioma inglés a nivel B2 y metodologías ágiles (SCRUM).
+            </div>
+        </section>
+
+        <!-- Trayectoria Profesional Completa -->
+        <section id="experiencia" class="section-striped">
+            <div class="section-header">
+                <div class="icon-container"><i class="fa-solid fa-briefcase"></i></div>
+                <h2>Trayectoria Profesional</h2>
+                <div class="line"></div>
+            </div>
+            <div class="executive-card exp-container">
+                
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Analista de Software FullStack</div>
+                            <div class="exp-company"><i class="fa-solid fa-building"></i>PARTNERS TELECOM COLOMBIA (WOM)</div>
+                        </div>
+                        <div class="exp-date">Julio 2025 — Actualidad</div>
+                    </div>
+                    <ul class="exp-body">
+                        <li>Desarrollar e implementar software modular aplicando buenas prácticas de programación, código limpio y patrones de diseño.</li>
+                        <li>Diseñar, estructurar y desacoplar lógica de negocio mediante la **creación de microservicios eficientes distribuidos en AWS**.</li>
+                        <li>Configurar e implementar estrategias de **observabilidad avanzada utilizando Grafana, Tempo, Loki y Prometheus** para el monitoreo de trazas, logs y métricas del sistema.</li>
+                        <li>Gestionar el ciclo de vida del software mediante **despliegues ágiles y aprovisionamiento seguro de servicios en la nube de AWS**.</li>
+                        <li>Construir e integrar aplicaciones utilizando el ecosistema tecnológico de JavaScript, TypeScript, JSP, Java, Maven, Spring Boot, AngularJS y ReactJS.</li>
+                        <li>Optimizar la conexión de servicios BackEnd y arquitecturas complejas con bases de datos Oracle corporativas.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Coordinador de Sistemas y Telecomunicaciones</div>
+                            <div class="exp-company"><i class="fa-solid fa-building"></i>CONSTRUCTORA NACIONAL DE OBRAS CIVILES S.A.S.</div>
+                        </div>
+                        <div class="exp-date">Febrero 2025 — Julio 2025</div>
+                    </div>
+                    <ul class="exp-body">
+                        <li>Garantizar la operatividad continua de la infraestructura tecnológica, telecomunicaciones y soporte técnico para más de 40 usuarios e infraestructura de proyectos.</li>
+                        <li>Administrar y configurar servidores corporativos bajo entornos Windows Server, sistemas de seguridad perimetral Endian Firewall y plataformas de monitoreo HikConnect.</li>
+                        <li>Diseñar, cablear y mantener redes LAN locales junto con la infraestructura de sistemas cerrados de televisión (CCTV).</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Auxiliar en Sistemas</div>
+                            <div class="exp-company"><i class="fa-solid fa-shirt"></i>WOT JEANS</div>
+                        </div>
+                        <div class="exp-date">Agosto 2022 — Diciembre 2024</div>
+                    </div>
+                    <ul class="exp-body">
+                        <li>Gestionar, analizar y reportar estadísticas de rendimiento comercial y digital mediante Google Data Studio (Looker Studio), Analytics y campañas en AdWords.</li>
+                        <li>Proveer soporte técnico integral (Hardware y Software) de manera oportuna a usuarios internos y puntos de venta distribuidos a nivel nacional.</li>
+                        <li>Desarrollar scripts y optimizaciones de interfaz de usuario utilizando lenguajes de programación frontend.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Performance en Desarrollo (Prácticas Profesionales)</div>
+                            <div class="exp-company"><i class="fa-solid fa-network-wired"></i>BACKBONE TECHNOLOGY</div>
+                        </div>
+                        <div class="exp-date">Agosto 2017 — Febrero 2018</div>
+                    </div>
+                    <ul class="exp-body">
+                        <li>Construir, maquetar y dar mantenimiento a portales web interactivos utilizando JavaScript, HTML y CSS.</li>
+                        <li>Gestionar, cargar y estructurar contenido digital a través del CMS ExpressionEngine.</li>
+                        <li>Monitorear y reportar métricas de rendimiento y posicionamiento web mediante herramientas SEO/SEM como Google Data Studio, Analytics y AdWords.</li>
+                        <li>Trabajar de forma coordinada con los equipos de contenido y comercial para mantener la coherencia comunicacional en las plataformas digitales.</li>
+                        <li>Desempeñar funciones bajo metodologías de desarrollo ágiles, presentando reportes periódicos de avance a los líderes técnicos.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Habilidades con Filtro Interactivo -->
+        <section id="skills">
+            <div class="section-header">
+                <div class="icon-container"><i class="fa-solid fa-sliders"></i></div>
+                <h2>Competencias Técnicas</h2>
+                <div class="line"></div>
+            </div>
+            
+            <div class="skills-filter">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="backend">BackEnd</button>
+                <button class="filter-btn" data-filter="frontend">FrontEnd</button>
+                <button class="filter-btn" data-filter="cloud-devops">Cloud & DevOps</button>
+                <button class="filter-btn" data-filter="data">Datos & BI</button>
+                <button class="filter-btn" data-filter="infra">Infraestructura</button>
+            </div>
+
+            <div class="executive-card skills-display">
+                <div class="skill-box" data-cat="backend">
+                    <h3><i class="fa-solid fa-cubes"></i>BackEnd & Core</h3>
+                    <div class="pill-container">
+                        <span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Node.js</span><span class="pill">Express.js</span><span class="pill">Microservicios</span><span class="pill">Python</span><span class="pill">Maven</span>
+                    </div>
+                </div>
+                <div class="skill-box" data-cat="frontend">
+                    <h3><i class="fa-solid fa-code"></i>FrontEnd</h3>
+                    <div class="pill-container">
+                        <span class="pill">TypeScript</span><span class="pill">JavaScript</span><span class="pill">ReactJS</span><span class="pill">Next.js</span><span class="pill">AngularJS</span><span class="pill">JSP</span>
+                    </div>
+                </div>
+                <div class="skill-box" data-cat="cloud-devops">
+                    <h3><i class="fa-solid fa-cloud"></i>Cloud & Observabilidad</h3>
+                    <div class="pill-container">
+                        <span class="pill">AWS</span><span class="pill">Grafana</span><span class="pill">Tempo</span><span class="pill">Loki</span><span class="pill">Prometheus</span><span class="pill">GitLab CI</span>
+                    </div>
+                </div>
+                <div class="skill-box" data-cat="data">
+                    <h3><i class="fa-solid fa-database"></i>Datos & BI</h3>
+                    <div class="pill-container">
+                        <span class="pill">Oracle</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Power BI</span><span class="pill">Looker Studio</span><span class="pill">Analytics</span>
+                    </div>
+                </div>
+                <div class="skill-box" data-cat="infra">
+                    <h3><i class="fa-solid fa-network-wired"></i>Infraestructura & Redes</h3>
+                    <div class="pill-container">
+                        <span class="pill">Windows Server</span><span class="pill">Endian Firewall</span><span class="pill">HikConnect (CCTV)</span><span class="pill">Redes LAN</span><span class="pill">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque Integrado: Educación Historial Completo -->
+        <section id="educacion" class="section-striped">
+            <div class="dual-grid">
+                <!-- Columna Educación Formación Completa -->
+                <div>
+                    <div class="section-header">
+                        <div class="icon-container"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h2>Educación Formal</h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="executive-card" data-tilt>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Ingeniería de Sistemas</div>
+                                <div class="row-subtitle">Escuela Tecnológica Instituto Técnico Central (ITC)</div>
+                            </div>
+                            <div class="row-meta">2024 — En Curso</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Tecnólogo en Desarrollo de Software</div>
+                                <div class="row-subtitle">Escuela Tecnológica Instituto Técnico Central (ITC)</div>
+                            </div>
+                            <div class="row-meta">Graduado (2024)</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Técnico Profesional en Computación</div>
+                                <div class="row-subtitle">Escuela Tecnológica Instituto Técnico Central (ITC)</div>
+                            </div>
+                            <div class="row-meta">Graduado (2022)</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Técnico en Sistemas (Etapa Lectiva)</div>
+                                <div class="row-subtitle">SENA, Bogotá D.C.</div>
+                            </div>
+                            <div class="row-meta">2019</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Técnico Programador de Software</div>
+                                <div class="row-subtitle">SENA, Bogotá D.C.</div>
+                            </div>
+                            <div class="row-meta">Graduado (2018)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Certificaciones Oficiales Completa -->
+                <div>
+                    <div class="section-header">
+                        <div class="icon-container"><i class="fa-solid fa-award"></i></div>
+                        <h2>Certificaciones & Cursos</h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="executive-card" data-tilt style="max-height: 440px; overflow-y: auto; padding-right: 10px;">
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Power BI Data Analyst Associate</div>
+                                <div class="row-subtitle">Microsoft Certified</div>
+                            </div>
+                            <div class="row-meta">2026</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Full Stack Developer con JavaScript</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Backend con Node.js: Postgres</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Backend: Autenticación Passport.js/JWT</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Backend: API REST con Express.js</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Fundamentos de Angular</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Curso Profesional de Next.js</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">React 17, Webpack 5 y Sass</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2023</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Frontend Developer</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2022</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Curso Profesional de Git y GitHub</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2022</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Pensamiento Computacional Python</div>
+                                <div class="row-subtitle">Platzi</div>
+                            </div>
+                            <div class="row-meta">2022</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Maquetación Prof. Disp. Digitales</div>
+                                <div class="row-subtitle">SENA</div>
+                            </div>
+                            <div class="row-meta">2017</div>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Arquitectura de Computadores</div>
+                                <div class="row-subtitle">SENA</div>
+                            </div>
+                            <div class="row-meta">Complementario</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dual-grid">
+                <!-- Columna Idiomas -->
+                <div>
+                    <div class="section-header">
+                        <div class="icon-container"><i class="fa-solid fa-language"></i></div>
+                        <h2>Idiomas</h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="executive-card" data-tilt>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Español</div>
+                                <div class="row-subtitle">Lengua materna</div>
+                            </div>
+                            <span class="lang-badge">Nativo</span>
+                        </div>
+                        <div class="row-item">
+                            <div>
+                                <div class="row-title">Inglés</div>
+                                <div class="row-subtitle">Competencia profesional intermedia-avanzada</div>
+                            </div>
+                            <span class="lang-badge">B2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Intereses & Hobbies -->
+                <div>
+                    <div class="section-header">
+                        <div class="icon-container"><i class="fa-solid fa-heart"></i></div>
+                        <h2>Intereses & Hobbies</h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="executive-card" data-tilt>
+                        <div class="hobby-item">
+                            <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                            <div>
+                                <strong>Tenis de Mesa:</strong> Gestión activa, organización de torneos y desarrollo de sistemas de clasificación internos para clubes.
+                            </div>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <strong>Ciberseguridad:</strong> Apasionado por la arquitectura de software segura, mitigación de vulnerabilidades y buenas prácticas OWASP.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Anderson Rene Gomez Aza | Ingeniero FullStack | Nivel de Inglés B2</p>
+    </footer>
+
+    <script>
+        // 1. Escritura Dinámica (Typewriter)
+        const roles = ["Ingeniero de Sistemas", "Desarrollador FullStack", "Microsoft Data Analyst"];
+        let rIndex = 0; let cIndex = 0;
+        const target = document.getElementById("role-typist");
+
+        function type() {
+            if (cIndex < roles[rIndex].length) {
+                target.textContent += roles[rIndex].charAt(cIndex); cIndex++;
+                setTimeout(type, 50);
+            } else { setTimeout(erase, 2000); }
+        }
+        function erase() {
+            if (cIndex > 0) {
+                target.textContent = roles[rIndex].substring(0, cIndex - 1); cIndex--;
+                setTimeout(erase, 25);
+            } else { rIndex = (rIndex + 1) % roles.length; setTimeout(type, 300); }
+        }
+        document.addEventListener("DOMContentLoaded", () => setTimeout(type, 400));
+
+        // 2. Control de Light / Dark Mode Activo
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            themeBtn.innerHTML = newTheme === 'dark' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        });
+
+        // 3. Filtro Interactivo de Competencias
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const skillBoxes = document.querySelectorAll('.skill-box');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterValue = btn.getAttribute('data-filter');
+
+                skillBoxes.forEach(box => {
+                    if (filterValue === 'all' || box.getAttribute('data-cat') === filterValue) {
+                        box.classList.remove('fade');
+                    } else {
+                        box.classList.add('fade');
+                    }
+                });
+            });
+        });
+
+        // 4. Barra de Progreso de Lectura & Scroll Reveal
+        const progress = document.getElementById('scroll-progress');
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav a");
+
+        window.addEventListener('scroll', () => {
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (totalScroll > 0) {
+                progress.style.width = (window.pageYOffset / totalScroll) * 100 + '%';
+            }
+
+            let current = "";
+            sections.forEach(section => {
+                if (pageYOffset >= section.offsetTop - 140) current = section.getAttribute("id");
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) a.classList.add('active');
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('reveal'); });
+        }, { threshold: 0.02 });
+        sections.forEach(section => observer.observe(section));
+
+        // 5. Micro-Interacción 3D Effect (Tilt) Nativo
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width/2);
+                const y = e.clientY - rect.top - (rect.height/2);
+                card.style.transform = `perspective(1000px) rotateX(${-y / 15}deg) rotateY(${x / 15}deg) translateY(-3px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
